@@ -18,7 +18,7 @@ public class EpamHomePage extends BasePage {
     private WebElement footer;
 
     @FindBy(css = "a[href*='Code_of_Ethical_Conduct.pdf']")
-    private WebElement EthicalConductPdfButton;
+    private WebElement ethicalConductPdfButton;
 
     public EpamHomePage(WebDriver driver) {
         super(driver);
@@ -51,6 +51,6 @@ public class EpamHomePage extends BasePage {
     }
 
     public void downloadEthicalConductPdf() {
-        clickJs(EthicalConductPdfButton);
+        clickJs(ethicalConductPdfButton);
     }
 }

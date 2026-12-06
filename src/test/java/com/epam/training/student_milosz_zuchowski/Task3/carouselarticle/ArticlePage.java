@@ -15,6 +15,6 @@ public class ArticlePage extends BasePage {
     }
 
     public String getHeadingText() {
-        return textOf(heading).trim();
+        return textOf(heading).trim().replaceAll("\\s+", " ");
     }
 }

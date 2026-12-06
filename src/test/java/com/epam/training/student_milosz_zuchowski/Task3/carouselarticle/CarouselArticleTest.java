@@ -4,7 +4,7 @@ import com.epam.training.student_milosz_zuchowski.Task3.BaseTest;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CarouselArticleTest extends BaseTest {
 
@@ -20,8 +20,7 @@ public class CarouselArticleTest extends BaseTest {
         String carouselTitle = insights.getActiveTitle();
         String articleTitle = insights.openReadMore().getHeadingText();
 
-        assertTrue(
-                articleTitle.contains(carouselTitle) || carouselTitle.contains(articleTitle),
+        assertEquals(articleTitle, carouselTitle,
                 "Carousel: " + carouselTitle + " | Article: " + articleTitle
         );
     }

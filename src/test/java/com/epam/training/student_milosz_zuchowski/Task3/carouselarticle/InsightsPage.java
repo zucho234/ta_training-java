@@ -30,7 +30,7 @@ public class InsightsPage extends BasePage {
                     .moveToElement(wait.until(ExpectedConditions.elementToBeClickable(nextSlideButton)))
                     .click()
                     .perform();
-            wait.until(d -> !before.equals(activeSlideTitle.getText().trim()));
+            wait.until(d -> !before.equals(activeSlideTitle.getText().trim().replaceAll("\\s+", " ")));
         }
         return this;
     }

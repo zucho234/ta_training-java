@@ -40,7 +40,13 @@ public class InsightsPage extends BasePage {
     }
 
     public ArticlePage openReadMore() {
-        click(readMoreLink);
+        WebElement cta = wait.until(ExpectedConditions.visibilityOf(readMoreLink));
+        String href = cta.getAttribute("href");
+        log.info("Open article href={}", href);
+        if (href == null || href.trim().isEmpty()) {
+            throw new IllegalStateException("Read more has no href");
+        }
+        driver.get(href);
         return new ArticlePage(driver);
     }
 }

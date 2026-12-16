@@ -38,14 +38,7 @@ public class EpamHomePage extends BasePage {
     }
 
     public EpamHomePage scrollToFooter() {
-        Actions actions = new Actions(driver);
-        for (int i = 0; i < 20; i++) {
-            actions.scrollByAmount(0,800).perform();
-            if(footer.isDisplayed()){
-                actions.scrollToElement(footer).perform();
-                break;
-            }
-        }
+        scrollIntoView(footer);
         return this;
     }
 
